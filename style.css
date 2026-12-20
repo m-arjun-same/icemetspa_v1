@@ -185,3 +185,8 @@ html,body{overflow-x:clip}
 
 .loader{animation:loaderOut .8s var(--ease) 2.2s forwards}
 @keyframes loaderOut{to{transform:translateY(-100%);visibility:hidden}}
+
+/* nav bars removed */
+.ticker,.head{display:none}
+.hero{height:100svh}
+.menu{padding-top:60px}
