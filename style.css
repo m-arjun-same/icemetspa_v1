@@ -218,3 +218,6 @@ html,body{overflow-x:clip}
 /* v8 manifesto visible */
 .state{padding-top:8vh;padding-bottom:8vh;gap:36px}
 .state h2,.fill-line{color:var(--black)!important;-webkit-text-stroke:0!important;opacity:1!important}
+
+.big,.mega,.reveal{opacity:1!important}
+.pano-copy{bottom:12vh}.pano-copy h2{color:#fff}
