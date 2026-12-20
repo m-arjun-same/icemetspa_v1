@@ -2,10 +2,10 @@ setTimeout(()=>{const l=document.getElementById('loader');if(l)l.remove()},2600)
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const BOOK='https://www.joinblvd.com/b/icmedspa/widget#/cart';
 const TREATMENTS=[
-['Botox Full Face',850,'per session','Smoother lines, never frozen.','Bestseller','img/batch3-11.webp','img/batch3-16.webp'],
-['Dermal Fillers',600,'per syringe','Restore volume in cheeks, lips and jawline.','','img/batch3-02.webp','img/batch3-05.webp'],
-['Morpheus8',750,'face session','Tighten skin and smooth texture.','','img/batch3-07.webp','img/batch3-09.webp'],
-['XERF Tightening',2000,'per session','Non-surgical lift for face and neck.','New','img/batch5-02.webp','img/batch5-11.webp']];
+['Botox Full Face',850,'per session','Smoother lines, never frozen.','Bestseller','img/batch3-11.webp','img/batch3-11.webp'],
+['Dermal Fillers',600,'per syringe','Restore volume in cheeks, lips and jawline.','','img/batch3-02.webp','img/batch3-02.webp'],
+['Morpheus8',750,'face session','Tighten skin and smooth texture.','','img/batch3-07.webp','img/batch3-07.webp'],
+['XERF Tightening',2000,'per session','Non-surgical lift for face and neck.','New','img/batch5-02.webp','img/batch5-02.webp']];
 const PRICES=[['Liquid BBL',2800,'200 ml · from'],['Botox Full Face',850,'per session'],['Dermal Fillers',600,'per syringe · from'],
 ['Morpheus8',750,'face session'],['XERF Tightening',2000,'per session'],['Medical Facial',160,'60 minutes'],
 ['Head Spa',120,'per session'],['IV Therapy',150,'per drip · from'],['Laser Hair Removal',35,'per area · from'],['PRP Treatment',400,'per session']];
@@ -27,7 +27,7 @@ $('#grid4').innerHTML=TREATMENTS.map(([n,p,u,d,tag,img,alt])=>`
 $('#priceList').innerHTML=PRICES.map(([n,p,u])=>`<div class="price-row reveal"><div><h3>${n}</h3><p>${u}</p></div>
 <b>${money(p)}${u.includes('from')?'+':''}</b><button type="button" data-add="${n}" data-price="${p}">Book</button></div>`).join('');
 const reel=[['batch5-01','Liquid BBL'],['batch3-11','Botox'],['batch5-14','Glow up'],['batch3-16','Head Spa'],['batch5-03','IV Therapy'],['batch2-07','Before & after'],['batch4-02','Upper East Side'],['batch5-11','Real results']];
-$('#reelTrack').innerHTML=[...reel,...reel].map(([f,t])=>`<figure><img src="img/${f}.webp" alt="${t} result at IC Med Spa"><figcaption>${t} · @ic_med_spa_</figcaption></figure>`).join('');
+const rt=$('#reelTrack');if(rt)rt.innerHTML=[...reel,...reel].map(([f,t])=>`<figure><img src="img/${f}.webp" alt="${t} result at IC Med Spa"><figcaption>${t} · @ic_med_spa_</figcaption></figure>`).join('');
 const notes=[['batch3-04','Result study, no. 4',4,30,-5],['batch5-04','Morpheus8',26,90,4],['batch2-09','Inside the clinic',50,20,-3],['batch5-13','Real results, up close',72,110,6]];
 $('#notesStage').innerHTML=notes.map(([f,t,x,y,r])=>`<figure class="note" style="left:${x}%;top:${y}px;transform:rotate(${r}deg)">
 <img src="img/${f}.webp" alt="${t}"><figcaption>${t} · Drag me ↔</figcaption></figure>`).join('');
@@ -66,10 +66,10 @@ gsap.from('.hero-copy > *',{y:44,opacity:0,stagger:.12,duration:1,ease:'power3.o
 gsap.to('.hero-img',{yPercent:-13,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.pano > img',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'.pano',start:'top bottom',end:'bottom top',scrub:true}});
 $$('.reveal').forEach(el=>gsap.from(el,{y:56,opacity:0,duration:1,ease:'power3.out',
-scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none reset'}}));
+scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none none'}}));
 const loop=(el,x)=>gsap.to(el,{xPercent:x,repeat:-1,ease:'none',duration:28});
 loop('#tickerTrack',-25);loop('#claimsTrack',-25);
-gsap.to('#reelTrack',{x:()=>-( $('#reelTrack').scrollWidth-innerWidth),ease:'none',
+if($('#reelTrack'))gsap.to('#reelTrack',{x:()=>-( $('#reelTrack').scrollWidth-innerWidth),ease:'none',
 scrollTrigger:{trigger:'.reel',start:'top 70%',end:'bottom top',scrub:1,invalidateOnRefresh:true}});
 $$('.card-media').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
 gsap.to(el,{rotationY:(e.clientX-r.left)/r.width*8-4,rotationX:4-(e.clientY-r.top)/r.height*8,transformPerspective:800,duration:.5})});
@@ -87,7 +87,7 @@ gsap.fromTo('.pano > img',{width:'56%',borderRadius:36},{width:'100%',borderRadi
 scrollTrigger:{trigger:'.pano',start:'top 80%',end:'top 10%',scrub:1}});
 gsap.utils.toArray('.promises article').forEach((c,i)=>{if(i<2)gsap.to(c,{scale:.94,opacity:.75,ease:'none',
 scrollTrigger:{trigger:c.nextElementSibling,start:'top bottom',end:'top top+=120',scrub:1}})});
-setTimeout(()=>{if(!sessionStorage.icPopup){$('#popup').classList.add('on');scrim.classList.add('on')}},4500);
+setTimeout(()=>{if(!sessionStorage.icPopup){$('#popup').classList.add('on');scrim.classList.add('on')}},14000);
 const closePopup=()=>{$('#popup').classList.remove('on');scrim.classList.remove('on');sessionStorage.icPopup=1};
 $('#popupClose').onclick=closePopup;
 $('#popupForm').onsubmit=e=>{e.preventDefault();closePopup();toast('Welcome to the glow list')};
@@ -95,7 +95,7 @@ $('#joinForm2').onsubmit=e=>{e.preventDefault();$('#joinMsg2').textContent='Than
 
 /* v3 reference motion systems, own code */
 $$('.big,.mega').forEach(h=>gsap.from(h,{y:90,opacity:0,duration:1.1,ease:'power4.out',
-scrollTrigger:{trigger:h,start:'top 94%',toggleActions:'play none none reset'}}));
+scrollTrigger:{trigger:h,start:'top 94%',toggleActions:'play none none none'}}));
 $$('.ritual img,.spot img,.scan figure img,.reel img,.social-tiles img').forEach(img=>
 gsap.fromTo(img,{y:-26,scale:1.12},{y:26,scale:1.12,ease:'none',
 scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:1}}));
@@ -114,3 +114,11 @@ size();addEventListener('resize',size);
 (function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=H;
 ctx.globalAlpha=p.o;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});
 requestAnimationFrame(draw)})();
+
+const ba=$('#ba');
+if(ba){const move=e=>{const r=ba.getBoundingClientRect();const x=Math.min(Math.max((e.clientX-r.left)/r.width,0),1);
+ba.querySelector('.ba-after').style.clipPath=`inset(0 0 0 ${x*100}%)`;
+ba.querySelector('.ba-handle').style.left=x*100+'%'};
+ba.addEventListener('pointerdown',e=>{ba.setPointerCapture(e.pointerId);move(e);
+const mm=ev=>move(ev);ba.addEventListener('pointermove',mm);
+ba.addEventListener('pointerup',()=>ba.removeEventListener('pointermove',mm),{once:true})});}
