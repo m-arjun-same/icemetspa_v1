@@ -182,3 +182,6 @@ html,body{overflow-x:clip}
 .promises article{padding:34px;background-image:none!important}.promises h3,.promises p{max-width:100%}
 .social-tiles{grid-template-columns:repeat(3,1fr)}.foot-join{grid-template-columns:1fr}
 .popup{grid-template-columns:1fr}.popup>img{min-height:220px;height:220px}.pano>img{width:92%}.pano-copy .pill{position:static}}
+
+.loader{animation:loaderOut .8s var(--ease) 2.2s forwards}
+@keyframes loaderOut{to{transform:translateY(-100%);visibility:hidden}}

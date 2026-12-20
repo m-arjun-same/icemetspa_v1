@@ -1,3 +1,4 @@
+setTimeout(()=>{const l=document.getElementById('loader');if(l)l.remove()},2600);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const BOOK='https://www.joinblvd.com/b/icmedspa/widget#/cart';
 const TREATMENTS=[
