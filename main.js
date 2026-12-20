@@ -130,3 +130,11 @@ gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=100%',scrub
 .fromTo('.hero-word',{yPercent:60},{yPercent:0,ease:'none'},0);
 gsap.from('.scan .points li',{x:70,opacity:0,stagger:.35,ease:'none',
 scrollTrigger:{trigger:'.scan',start:'top 70%',end:'bottom 90%',scrub:1}});
+
+/* v10 visible motion */
+gsap.to('.hero-word span',{y:-14,stagger:{each:.08,repeat:-1,yoyo:true},duration:.7,ease:'sine.inOut'});
+$$('.card,.ritual,.note,.social-tiles img').forEach(el=>{
+el.addEventListener('pointerenter',()=>gsap.to(el,{scale:1.03,duration:.45,ease:'power3.out'}));
+el.addEventListener('pointerleave',()=>gsap.to(el,{scale:1,duration:.6,ease:'elastic.out(1,.6)'}));});
+$$('section').forEach(sec=>gsap.from(sec,{y:60,duration:1,ease:'power3.out',
+scrollTrigger:{trigger:sec,start:'top 96%'}}));
