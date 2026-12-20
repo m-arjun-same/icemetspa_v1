@@ -8,8 +8,9 @@
 <meta property="og:image" content="img/hero.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"IC Med Spa","telephone":"+1-929-559-1398","email":"innachornokan.med@gmail.com","sameAs":["https://www.instagram.com/ic_med_spa_/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1"></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&family=Jost:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B0C0D'/%3E%3Cpath d='M18 34a14 14 0 0 1 28 0z' fill='%23D3E6EF'/%3E%3Cpath d='M15 39h34M18 44h28M23 49h18' stroke='%23D3E6EF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=2"></head><body><div class="loader" id="loader"><span>IC MED SPA</span></div><div class="cursor" id="cursor"></div>
 <div class="ticker"><div id="tickerTrack"></div></div>
 <header class="head">
 <a class="brand" href="#top">IC MED SPA<sup>MED SPA · NY</sup></a>
@@ -24,7 +25,7 @@
 <a href="#lineup"><small>01</small>All treatments</a><a href="#signature"><small>02</small>Liquid BBL</a>
 <a href="#plan"><small>03</small>Your plan</a><a href="#results"><small>04</small>Results</a>
 <a href="#prices"><small>05</small>Prices</a><a href="#stories"><small>06</small>Stories</a></div>
-<div class="menu-side"><p class="mono dim">Signature</p><h3>Liquid BBL</h3>
+<figure class="menu-img"><img src="img/inna.webp" alt="IC Med Spa"><figcaption class="mono">Liquid BBL · $2,800+</figcaption></figure><div class="menu-side"><p class="mono dim">Signature</p><h3>Liquid BBL</h3>
 <p>$2,800+ · <a href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" rel="noopener">Book now →</a></p>
 <p class="mono dim">Free consultation<br>Manhattan · Brooklyn · Staten Island<br>Call (929) 559-1398</p></div></div>
 
@@ -37,6 +38,7 @@
 <div class="hero-copy"><h1>Liquid BBL, Botox and skin treatments for natural-looking results in New York.</h1>
 <a class="pill white" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" rel="noopener">Book a consultation <span>→</span></a>
 <a class="pill ghost" href="#lineup">Find your treatment</a></div>
+<div class="hero-panel mono"><span>Glow report</span><span>Locations <b>3 · NYC</b></span><span>Consult <b>Free</b></span><span>Book online <b>Any time</b></span></div>
 <div class="hero-word" aria-hidden="true"></div></section>
 
 <div class="claims"><div id="claimsTrack"></div></div>
@@ -101,14 +103,17 @@
 <p class="body reveal">Real treatment journeys, honest advice and what to expect before, during and after your visit. Drag the photos around.</p></div>
 <div class="notes-stage" id="notesStage"></div></section>
 
-<section class="wrap sp social"><p class="mono dim reveal">Come see us · @ic_med_spa_</p>
-<h2 class="mega reveal">Book<br>your glow.</h2>
-<p class="lede reveal">Free consultation, clear prices and a treatment plan built around your goals.</p>
-<form class="join reveal" id="joinForm"><input type="email" required placeholder="Email address" aria-label="Email address">
-<button class="pill black" type="submit">Book</button></form><p class="mono dim" id="joinMsg"></p></section>
+<section class="wrap sp social"><p class="mono dim reveal">Come see us</p>
+<h2 class="social-word reveal">@IC_MED_SPA_</h2>
+<div class="social-icons reveal"><a href="https://www.instagram.com/ic_med_spa_/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.tiktok.com/@inna_beauty_injector" target="_blank" rel="noopener" aria-label="TikTok">♪</a><a href="tel:+19295591398" aria-label="Call">✆</a><a href="mailto:innachornokan.med@gmail.com" aria-label="Email">✉</a></div>
+<p class="mono dim reveal">Follow for real results, shared with permission</p>
+<div class="social-tiles reveal" id="socialTiles"></div></section>
 </main>
 
-<footer class="foot"><div class="wrap foot-grid">
+<footer class="foot"><div class="wrap foot-join"><h2>Book<br><span>your glow.</span></h2>
+<div><p>Free consultation, clear prices and a treatment plan built around your goals.</p>
+<form class="join" id="joinForm2"><input type="email" required placeholder="Email address" aria-label="Email address"><button type="submit">Book</button></form>
+<p class="mono dim" id="joinMsg2"></p></div></div><div class="wrap foot-grid">
 <div><h3>Treatments</h3><a href="#lineup">Face</a><a href="#lineup">Body</a><a href="#signature">Liquid BBL</a><a href="#prices">Prices</a></div>
 <div><h3>IC Med Spa</h3><a href="#why">Why us</a><a href="#results">Results</a><a href="#stories">Stories</a><a href="#plan">Your plan</a></div>
 <div><h3>Locations</h3><p>14 E 60th St Suite 900<br>New York, NY 10022</p><p>1414 Sheepshead Bay Rd Suite 105<br>Brooklyn, NY 11235</p><p>3930 Richmond Ave<br>Staten Island, NY 10312</p></div>
@@ -123,6 +128,11 @@
 <p class="price"><span>Estimated total</span><b id="bagTotal">$0</b></p>
 <a class="pill black wide" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" rel="noopener">Book your consultation</a>
 <p class="mono dim">Final price confirmed at consultation</p></aside>
+<div class="popup" id="popup"><button id="popupClose" type="button">×</button><img src="img/inna.webp" alt="IC Med Spa">
+<div><p class="mono dim">The glow list</p><h3>Free consult.<br>Clear prices.<br>Real results.</h3>
+<p>Join for treatment updates and opening offers at our New York locations.</p>
+<form class="join" id="popupForm"><input type="email" required placeholder="you@email.com" aria-label="Email address"><button class="pill black" type="submit">Join</button></form>
+<p class="mono dim">One email a week, unsubscribe anytime.</p></div></div>
 <div class="scrim" id="scrim"></div><div class="toast mono" id="toast"></div>
 <script src="assets/gsap.min.js"></script><script src="assets/ScrollTrigger.min.js"></script>
-<script src="assets/lenis.min.js"></script><script src="main.js?v=1"></script></body></html>
+<script src="assets/lenis.min.js"></script><script src="main.js?v=2"></script></body></html>

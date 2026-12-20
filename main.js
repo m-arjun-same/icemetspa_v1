@@ -73,3 +73,21 @@ scrollTrigger:{trigger:'.reel',start:'top 70%',end:'bottom top',scrub:1,invalida
 $$('.card-media').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
 gsap.to(el,{rotationY:(e.clientX-r.left)/r.width*8-4,rotationX:4-(e.clientY-r.top)/r.height*8,transformPerspective:800,duration:.5})});
 el.addEventListener('pointerleave',()=>gsap.to(el,{rotationX:0,rotationY:0,duration:.7,ease:'elastic.out(1,.6)'}))});
+
+/* v2 motion */
+$('#socialTiles').innerHTML=['batch5-01','batch3-11','batch5-14','batch3-16','batch2-07','batch4-02'].map(f=>`<img src="img/${f}.webp" alt="IC Med Spa result">`).join('');
+gsap.to('#loader',{yPercent:-100,duration:.9,ease:'power4.inOut',delay:1.1,onComplete:()=>$('#loader').remove()});
+gsap.from('#loader span',{y:60,opacity:0,duration:.8,ease:'power3.out'});
+const cur=$('#cursor');
+addEventListener('pointermove',e=>gsap.to(cur,{x:e.clientX,y:e.clientY,duration:.35,ease:'power3.out'}));
+$$('a,button,.card,.ritual,.note').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));
+el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
+gsap.fromTo('.pano > img',{width:'56%',borderRadius:36},{width:'100%',borderRadius:0,ease:'none',
+scrollTrigger:{trigger:'.pano',start:'top 80%',end:'top 10%',scrub:1}});
+gsap.utils.toArray('.promises article').forEach((c,i)=>{if(i<2)gsap.to(c,{scale:.94,opacity:.75,ease:'none',
+scrollTrigger:{trigger:c.nextElementSibling,start:'top bottom',end:'top top+=120',scrub:1}})});
+setTimeout(()=>{if(!sessionStorage.icPopup){$('#popup').classList.add('on');scrim.classList.add('on')}},4500);
+const closePopup=()=>{$('#popup').classList.remove('on');scrim.classList.remove('on');sessionStorage.icPopup=1};
+$('#popupClose').onclick=closePopup;
+$('#popupForm').onsubmit=e=>{e.preventDefault();closePopup();toast('Welcome to the glow list')};
+$('#joinForm2').onsubmit=e=>{e.preventDefault();$('#joinMsg2').textContent='Thanks — book your free consultation online or call (929) 559-1398.';e.target.reset()};
