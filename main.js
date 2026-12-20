@@ -47,7 +47,7 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');s
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;
 items.push([b.dataset.add,+b.dataset.price]);renderBag();toast(b.dataset.add+' added — free consultation included')});
 renderBag();
-$('#joinForm').onsubmit=e=>{e.preventDefault();$('#joinMsg').textContent='Thanks — book your free consultation online or call (929) 559-1398.';e.target.reset()};
+const jf=$('#joinForm');if(jf)jf.onsubmit=e=>{e.preventDefault();$('#joinMsg').textContent='Thanks — book your free consultation online or call (929) 559-1398.';e.target.reset()};
 
 /* drag notes */
 $$('.note').forEach(el=>{let sx,sy,ox,oy,drag=false;
@@ -92,3 +92,25 @@ const closePopup=()=>{$('#popup').classList.remove('on');scrim.classList.remove(
 $('#popupClose').onclick=closePopup;
 $('#popupForm').onsubmit=e=>{e.preventDefault();closePopup();toast('Welcome to the glow list')};
 $('#joinForm2').onsubmit=e=>{e.preventDefault();$('#joinMsg2').textContent='Thanks — book your free consultation online or call (929) 559-1398.';e.target.reset()};
+
+/* v3 reference motion systems, own code */
+$$('.big,.mega').forEach(h=>gsap.from(h,{y:90,opacity:0,duration:1.1,ease:'power4.out',
+scrollTrigger:{trigger:h,start:'top 94%',toggleActions:'play none none reset'}}));
+$$('.ritual img,.spot img,.scan figure img,.reel img,.social-tiles img').forEach(img=>
+gsap.fromTo(img,{y:-26,scale:1.12},{y:26,scale:1.12,ease:'none',
+scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:1}}));
+const stateH=$('.state h2');
+if(stateH){stateH.innerHTML=stateH.innerHTML.split('<br>').map(l=>`<span class="fill-line">${l}</span>`).join('<br>');
+gsap.to('.fill-line',{color:'#0B0C0D',stagger:.4,ease:'none',
+scrollTrigger:{trigger:'.state',start:'top 75%',end:'bottom 60%',scrub:1}});}
+let vel=0;lenis.on('scroll',e=>{vel=e.velocity||0});
+gsap.ticker.add(()=>{const s=1+Math.min(Math.abs(vel)*.12,2.2);
+gsap.to(['#tickerTrack','#claimsTrack'],{timeScale:s,duration:.3,overwrite:'auto'});vel*=.92});
+const cv=document.createElement('canvas');cv.className='sparkles';$('.hero').appendChild(cv);
+const ctx=cv.getContext('2d');let W,H,pts=[];
+const size=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+pts=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.4,s:Math.random()*.35+.08,o:Math.random()*.7+.2}))};
+size();addEventListener('resize',size);
+(function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=H;
+ctx.globalAlpha=p.o;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});
+requestAnimationFrame(draw)})();
