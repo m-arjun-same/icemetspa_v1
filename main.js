@@ -65,8 +65,8 @@ gsap.from('.hero-word span',{yPercent:115,stagger:.055,duration:1.1,ease:'power4
 gsap.from('.hero-copy > *',{y:44,opacity:0,stagger:.12,duration:1,ease:'power3.out',delay:.35});
 gsap.to('.hero-img',{yPercent:-13,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.pano > img',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'.pano',start:'top bottom',end:'bottom top',scrub:true}});
-$$('.reveal').forEach(el=>gsap.from(el,{y:56,duration:1,ease:'power3.out',
-scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none none'}}));
+$$('.reveal').forEach(el=>gsap.fromTo(el,{y:56},{y:0,duration:1,ease:'power3.out',clearProps:'transform',
+scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
 const loop=(el,x)=>gsap.to(el,{xPercent:x,repeat:-1,ease:'none',duration:28});
 loop('#tickerTrack',-25);loop('#claimsTrack',-25);
 if($('#reelTrack'))gsap.to('#reelTrack',{x:()=>-( $('#reelTrack').scrollWidth-innerWidth),ease:'none',
@@ -94,8 +94,6 @@ $('#popupForm').onsubmit=e=>{e.preventDefault();closePopup();toast('Welcome to t
 $('#joinForm2').onsubmit=e=>{e.preventDefault();$('#joinMsg2').textContent='Thanks — book your free consultation online or call (929) 559-1398.';e.target.reset()};
 
 /* v3 reference motion systems, own code */
-$$('.big,.mega').forEach(h=>gsap.from(h,{y:90,duration:1.1,ease:'power4.out',
-scrollTrigger:{trigger:h,start:'top 94%',toggleActions:'play none none none'}}));
 $$('.ritual img,.spot img,.scan figure img,.reel img,.social-tiles img').forEach(img=>
 gsap.fromTo(img,{y:-26,scale:1.12},{y:26,scale:1.12,ease:'none',
 scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:1}}));
@@ -136,5 +134,3 @@ gsap.to('.hero-word span',{y:-14,stagger:{each:.08,repeat:-1,yoyo:true},duration
 $$('.card,.ritual,.note,.social-tiles img').forEach(el=>{
 el.addEventListener('pointerenter',()=>gsap.to(el,{scale:1.03,duration:.45,ease:'power3.out'}));
 el.addEventListener('pointerleave',()=>gsap.to(el,{scale:1,duration:.6,ease:'elastic.out(1,.6)'}));});
-$$('section').forEach(sec=>gsap.from(sec,{y:60,duration:1,ease:'power3.out',
-scrollTrigger:{trigger:sec,start:'top 96%'}}));
