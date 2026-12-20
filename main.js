@@ -122,3 +122,11 @@ ba.querySelector('.ba-handle').style.left=x*100+'%'};
 ba.addEventListener('pointerdown',e=>{ba.setPointerCapture(e.pointerId);move(e);
 const mm=ev=>move(ev);ba.addEventListener('pointermove',mm);
 ba.addEventListener('pointerup',()=>ba.removeEventListener('pointermove',mm),{once:true})});}
+
+/* v7 hero pin + callout scrub */
+gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=100%',scrub:1,pin:true}})
+.to('.hero-copy',{y:-120,opacity:0,ease:'none'},0)
+.to('.hero-img',{scale:.86,borderRadius:36,ease:'none'},0)
+.fromTo('.hero-word',{yPercent:60},{yPercent:0,ease:'none'},0);
+gsap.from('.scan .points li',{x:70,opacity:0,stagger:.35,ease:'none',
+scrollTrigger:{trigger:'.scan',start:'top 70%',end:'bottom 90%',scrub:1}});
